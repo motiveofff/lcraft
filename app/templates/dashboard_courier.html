@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Панель курьера{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Здравствуйте, {{ current_user.username }}!</h2>
+<a href="{{ url_for('main.courier_orders') }}" class="btn btn-custom">📦 Заказы для доставки</a>
+{% endblock %}

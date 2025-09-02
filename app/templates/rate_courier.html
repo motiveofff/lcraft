@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Оценка курьера{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Оцените курьера</h2>
+<form method="POST" class="w-50 mx-auto">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.score.label(class="form-label") }}
+    {{ form.score(class="form-control") }}
+  </div>
+  <div class="d-grid">
+    {{ form.submit(class="btn btn-custom") }}
+  </div>
+</form>
+{% endblock %}

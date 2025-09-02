@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Мои заказы</h2>
+{% if orders %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Дата</th>
+        <th>Сумма</th>
+        <th>Статус</th>
+        <th>Оценка</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.order_date.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ order.total_amount }} руб.</td>
+        <td>{{ order.status }}</td>
+        <td>
+          {% if order.status == 'доставлен' %}
+            <a href="{{ url_for('main.rate_courier', order_id=order.id) }}">Оценить</a>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>У вас ещё нет заказов.</p>
+{% endif %}
+{% endblock %}

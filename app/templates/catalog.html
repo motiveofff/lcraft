@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Каталог товаров{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Каталог товаров</h2>
+<div class="row g-4">
+  {% for product in products %}
+  <div class="col-md-4">
+    <div class="card p-3">
+      <img src="{{ url_for('static', filename='images/' + product.img) }}" 
+           class="card-img-top mb-3" alt="{{ product.name }}" style="height: 180px; object-fit: cover;">
+      <h5>{{ product.name }}</h5>
+      <p class="mb-1 text-muted">{{ product.category }}</p>
+      <p><strong>{{ product.price }} руб.</strong></p>
+      <form method="POST" action="{{ url_for('main.add_to_cart', product_id=product.id) }}">
+        {{ form.hidden_tag() }}
+        <div class="input-group">
+          {{ form.quantity(class="form-control", placeholder="Кол-во") }}
+          <button type="submit" class="btn btn-custom">{{ form.submit.label.text }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

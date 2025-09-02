@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Панель клиента{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Добро пожаловать, {{ current_user.username }}!</h2>
+<div class="row g-3">
+  <div class="col-md-6">
+    <a href="{{ url_for('main.catalog') }}" class="btn btn-custom w-100">👜 Перейти в каталог</a>
+  </div>
+  <div class="col-md-6">
+    <a href="{{ url_for('main.view_orders') }}" class="btn btn-outline-secondary w-100">📄 Мои заказы</a>
+  </div>
+  <div class="col-md-6">
+    <a href="{{ url_for('main.view_cart') }}" class="btn btn-primary w-100">🛒 Корзина</a>
+  </div>
+</div>
+
+<div class="mt-4 full-width-image">
+  <img src="{{ url_for('static', filename='images/leather-client_panel.jpg') }}" alt="Панель клиента магазина LeatherCraft" class="img-fluid w-100 rounded shadow">
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+  .full-width-image {
+    margin-left: -15px;
+    margin-right: -15px;
+    overflow: hidden;
+  }
+  .full-width-image img {
+    max-height: 300px;
+    object-fit: cover;
+  }
+</style>
+{% endblock %}

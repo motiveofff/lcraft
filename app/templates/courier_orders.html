@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Заказы для курьера{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ожидающие заказы</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Клиент</th>
+      <th>Дата</th>
+      <th>Сумма</th>
+      <th>Действие</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.customer_id }}</td>
+      <td>{{ order.order_date.strftime('%d.%m.%Y %H:%M') }}</td>
+      <td>{{ order.total_amount }} руб.</td>
+      <td>
+        <a href="{{ url_for('main.take_order', order_id=order.id) }}" class="btn btn-sm btn-success">Принять</a>
+        <a href="{{ url_for('main.complete_order', order_id=order.id) }}" class="btn btn-sm btn-outline-primary">Доставлен</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

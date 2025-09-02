@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная | LeatherCraft{% endblock %}
+
+{% block content %}
+<!-- Секция hero с фоновым изображением и стилизацией -->
+<div class="hero-section text-center mt-5"
+     style="background-image: url('/static/images/leather-background.jpg');
+            background-size: cover;
+            padding: 60px 20px;
+            border-radius: 8px;">
+    <h1 class="brand-title">Добро пожаловать в <span class="shop-name">LeatherCraft</span></h1>
+    <p class="tagline text-white">Мастерство и качество в каждом изделии из кожи <strong>👜🏷️🧳👞</strong></p>
+    <p class="lead mt-4 text-white">Выберите действие в меню выше или
+    <a href="{{ url_for('main.catalog') }}" class="catalog-link">перейдите в каталог</a>.
+    </p>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    /* Основной стиль hero-секции с полупрозрачным фоном и тенью */
+    .hero-section {
+        background-color: rgba(255, 248, 220, 0.7);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Стиль для основного заголовка */
+    .brand-title {
+        font-family: 'Georgia', serif;
+        color: #8B4513; /* коричневый */
+        margin-bottom: 20px;
+        text-decoration: none;
+    }
+
+    /* Стиль для названия магазина с акцентом */
+    .shop-name {
+        display: block;
+        font-size: 3.5rem;
+        font-family: 'Playfair Display', serif;
+        color: #A0522D; /* каштановый */
+        text-decoration: underline;
+        text-underline-offset: 10px;
+        text-decoration-thickness: 2px;
+        margin: 15px 0;
+    }
+
+    /* Стиль для подзаголовка с описанием — теперь белый цвет */
+    .tagline {
+        font-size: 1.5rem;
+        color: white;
+        font-style: italic;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Тень для читаемости */
+    }
+
+    /* Стиль для ссылки в каталог: темно-синий цвет и эффект при наведении */
+    .catalog-link {
+        color: #00008B; /* Темно-синий */
+        text-decoration: underline;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    .catalog-link:hover {
+        color: #000080; /* Еще темнее при наведении */
+    }
+</style>
+{% endblock %}

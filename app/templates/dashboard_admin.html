@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Админ-панель{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Добро пожаловать, администратор!</h2>
+<div class="row g-3">
+  <div class="col-md-6">
+    <a href="{{ url_for('main.admin_panel') }}" class="btn btn-custom w-100">📦 Управление товарами</a>
+  </div>
+  <div class="col-md-6">
+    <a href="{{ url_for('main.list_couriers') }}" class="btn btn-outline-secondary w-100">🚴 Курьеры и рейтинги</a>
+  </div>
+</div>
+{% endblock %}
